@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koushik Chowdary Inampudi — Business Analyst</title>
+  <meta name="description" content="Business Analyst with 4+ years of experience delivering regulatory compliance, digital transformation and process redesign initiatives. Based in Melbourne, VIC." />
+  <meta property="og:title" content="Koushik Chowdary Inampudi — Business Analyst" />
+  <meta property="og:description" content="Business Analyst with 4+ years of experience delivering regulatory compliance, digital transformation and process redesign initiatives across Agile and Waterfall environments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_AU" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #fafaf7;
+      --bgSoft:    #f3f1ec;
+      --ink:       #0a0a0a;
+      --inkSoft:   #6a6a68;
+      --rule:      rgba(10,10,10,0.12);
+      --accent:    oklch(0.5 0.18 255);
+      --display:   "Space Grotesk", "Inter Tight", system-ui, sans-serif;
+      --mono:      "JetBrains Mono", ui-monospace, monospace;
+      --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--mono);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── KEYFRAMES ──────────────────────── */
+    @keyframes name-rise {
+      from { opacity: 0; transform: translateY(28px); filter: blur(5px); }
+      to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+    }
+    @keyframes mb-breathe {
+      0%   { font-weight: 300; letter-spacing: -0.03em; }
+      100% { font-weight: 600; letter-spacing: -0.05em; }
+    }
+    @keyframes mb-drift {
+      0%   { transform: translate(0,0) scale(1); }
+      50%  { transform: translate(-200px,80px) scale(1.2); }
+      100% { transform: translate(120px,-100px) scale(0.9); }
+    }
+    @keyframes mb-pulse { 50% { transform: scale(1.6); opacity: 0.4; } }
+
+    /* Panel entrance: just opacity — no translateY on the wrapper to avoid layout jumps */
+    @keyframes panel-fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    /* Item entrance: staggered translateY — gives the "content settling in" feel */
+    @keyframes item-rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── GRAIN OVERLAY ──────────────────── */
+    #grain {
+      position: fixed; inset: 0;
+      background-size: 220px 220px;
+      mix-blend-mode: multiply; opacity: 0.4;
+      pointer-events: none; z-index: 100;
+    }
+
+    /* ── DRIFTING BLOB ──────────────────── */
+    #blob {
+      position: fixed; width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, oklch(0.85 0.08 255) 0%, transparent 65%);
+      left: 60%; top: 20%;
+      animation: mb-drift 22s ease-in-out infinite alternate;
+      pointer-events: none; z-index: 0;
+      filter: blur(20px); opacity: 0.45;
+    }
+
+    /* ────────────────────────────────────
+       NAV
+    ──────────────────────────────────── */
+    #nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(250,250,247,0.92);
+      backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-left {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: 0.08em; color: var(--inkSoft);
+    }
+    .rec-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+      animation: mb-pulse 1.6s ease-in-out infinite;
+    }
+
+    .nav-links {
+      display: flex; gap: 0;
+      font-size: 11px; letter-spacing: 0.07em;
+    }
+    .nav-links a {
+      position: relative;
+      display: inline-flex; align-items: center;
+      padding: 8px 18px;
+      color: var(--inkSoft); text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    /* animated underline pill */
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 18px; right: 18px;
+      height: 1.5px; background: var(--ink);
+      transform: scaleX(0); transform-origin: center;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a.active { color: var(--ink); }
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    .nav-right { font-size: 11px; color: var(--inkSoft); letter-spacing: 0.06em; }
+
+    /* ────────────────────────────────────
+       HERO — always visible
+    ──────────────────────────────────── */
+    #hero {
+      padding: 72px 48px 56px;
+      position: relative; z-index: 2;
+    }
+
+    h1.hero-name {
+      font-family: var(--display);
+      font-size: clamp(52px, 7.5vw, 84px);
+      font-weight: 600; line-height: 0.95; letter-spacing: -0.04em;
+      margin-bottom: 36px;
+    }
+    .hero-name .line1 {
+      display: block;
+      animation: name-rise 0.85s 0s var(--ease-out) both;
+    }
+    .hero-name .line2 {
+      display: block; color: var(--accent);
+      animation: name-rise 0.85s 0.1s var(--ease-out) both,
+                 mb-breathe 6s ease-in-out infinite alternate 1s;
+    }
+
+    .hero-summary {
+      max-width: 640px;
+      animation: name-rise 0.85s 0.2s var(--ease-out) both;
+    }
+    .hero-summary p {
+      font-family: var(--display);
+      font-size: 15.5px; font-weight: 400;
+      line-height: 1.72; letter-spacing: -0.005em;
+      color: var(--ink); margin-bottom: 14px;
+    }
+    .hero-summary p:last-child { margin-bottom: 0; }
+
+    /* ────────────────────────────────────
+       WAVE DIVIDER — always visible
+    ──────────────────────────────────── */
+    #wave {
+      padding: 0 48px; height: 72px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; gap: 3px;
+      position: relative; z-index: 2;
+    }
+    .wave-bar {
+      flex: 1; background: var(--ink); opacity: 0.35;
+      transition: height 0.3s ease, background 0.25s ease, opacity 0.25s ease;
+    }
+    .wave-bar.lit { background: var(--accent); opacity: 1; }
+
+    /* ────────────────────────────────────
+       PANEL SYSTEM
+    ──────────────────────────────────── */
+    #panels {
+      position: relative; z-index: 2;
+      /* min-height prevents footer snap when switching between tall/short panels */
+      min-height: 480px;
+    }
+
+    /* All panels hidden by default */
+    .panel {
+      display: none;
+      will-change: opacity;
+    }
+
+    /* When active: fade the wrapper in, items stagger independently */
+    .panel.active {
+      display: block;
+      animation: panel-fade-in 0.3s ease both;
+    }
+
+    /* Staggered item entrance — keyed by --i on each element */
+    .panel.active .exp-item {
+      animation: item-rise 0.55s var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 80ms + 80ms);
+    }
+    .panel.active .proj-item {
+      animation: item-rise 0.55s var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 80ms + 80ms);
+    }
+    .panel.active .skill-group {
+      animation: item-rise 0.5s var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 65ms + 80ms);
+    }
+    .panel.active .edu-item {
+      animation: item-rise 0.5s var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 75ms + 80ms);
+    }
+    .panel.active .contact-row {
+      animation: item-rise 0.5s var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 65ms + 80ms);
+    }
+
+    /* ────────────────────────────────────
+       SHARED INNER PADDING
+    ──────────────────────────────────── */
+    .panel-body     { padding: 56px 48px 80px; }
+    .panel-body-alt { padding: 56px 48px 80px; background: var(--bgSoft); }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 600; letter-spacing: -0.03em;
+      color: var(--ink); line-height: 1.1;
+      margin-bottom: 44px;
+    }
+
+    /* ────────────────────────────────────
+       EXPERIENCE
+    ──────────────────────────────────── */
+    .exp-item {
+      display: grid; grid-template-columns: 210px 1fr;
+      gap: 40px; padding: 36px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .exp-period {
+      font-size: 11px; font-weight: 500;
+      color: var(--accent); letter-spacing: 0.04em; margin-bottom: 6px;
+    }
+    .exp-company {
+      font-family: var(--display); font-size: 14px; font-weight: 600;
+      color: var(--ink); letter-spacing: -0.01em; margin-bottom: 3px;
+    }
+    .exp-location { font-size: 11px; color: var(--inkSoft); }
+    .exp-role {
+      font-family: var(--display); font-size: 17px; font-weight: 600;
+      color: var(--ink); letter-spacing: -0.01em; margin-bottom: 14px;
+    }
+    .bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .bullets li {
+      font-size: 13px; color: var(--ink);
+      line-height: 1.7; padding-left: 15px; position: relative;
+    }
+    .bullets li::before {
+      content: ''; position: absolute; left: 0; top: 9px;
+      width: 5px; height: 1.5px; background: var(--accent);
+    }
+
+    /* ────────────────────────────────────
+       EDU DIVIDER
+    ──────────────────────────────────── */
+    .sub-heading {
+      font-family: var(--display);
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 600; letter-spacing: -0.025em;
+      color: var(--ink); margin: 56px 0 0 0;
+      padding-top: 40px; border-top: 1.5px solid var(--ink);
+    }
+
+    /* ────────────────────────────────────
+       EDUCATION
+    ──────────────────────────────────── */
+    .edu-item {
+      display: grid; grid-template-columns: 210px 1fr;
+      gap: 40px; padding: 28px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .edu-type {
+      font-size: 10px; color: var(--inkSoft);
+      letter-spacing: 0.1em; text-transform: uppercase; padding-top: 3px;
+    }
+    .edu-degree {
+      font-family: var(--display); font-size: 16px; font-weight: 600;
+      color: var(--ink); letter-spacing: -0.01em; margin-bottom: 4px;
+    }
+    .edu-inst { font-size: 12px; color: var(--inkSoft); margin-bottom: 2px; }
+    .edu-date { font-size: 11px; color: var(--inkSoft); }
+
+    /* ────────────────────────────────────
+       PROJECTS
+    ──────────────────────────────────── */
+    .proj-item { padding: 36px 0; border-top: 1px solid var(--rule); }
+    .proj-header {
+      display: flex; justify-content: space-between;
+      align-items: baseline; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .proj-name {
+      font-family: var(--display); font-size: 20px; font-weight: 600;
+      color: var(--ink); letter-spacing: -0.02em;
+    }
+    .proj-period {
+      font-size: 11px; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .proj-meta { font-size: 12px; color: var(--inkSoft); margin-bottom: 14px; }
+
+    /* ────────────────────────────────────
+       SKILLS
+    ──────────────────────────────────── */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 56px; }
+    .skill-group-label {
+      font-family: var(--display); font-size: 13px; font-weight: 600;
+      color: var(--ink); letter-spacing: -0.01em; margin-bottom: 8px;
+    }
+    .skill-group p { font-size: 13px; color: var(--ink); line-height: 1.75; }
+
+    /* ────────────────────────────────────
+       CONTACT
+    ──────────────────────────────────── */
+    .contact-heading {
+      font-family: var(--display);
+      font-size: clamp(40px, 6.5vw, 76px);
+      font-weight: 600; letter-spacing: -0.04em;
+      line-height: 1.0; margin-bottom: 44px;
+    }
+    .contact-heading .ch2 { color: var(--accent); }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 0 44px;
+    }
+    .contact-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 12px; padding: 18px 0;
+      border-top: 1px solid var(--rule);
+      color: var(--ink); text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .contact-row:hover { color: var(--accent); }
+    .contact-row:hover .c-label { color: var(--accent); }
+    .c-label { font-size: 11px; color: var(--inkSoft); letter-spacing: 0.06em; flex-shrink: 0; }
+    .c-val {
+      font-family: var(--display); font-weight: 500;
+      font-size: 17px; letter-spacing: -0.01em; text-align: right;
+    }
+
+    /* ────────────────────────────────────
+       FOOTER
+    ──────────────────────────────────── */
+    footer {
+      padding: 24px 48px;
+      display: flex; justify-content: space-between;
+      font-size: 10px; color: var(--inkSoft); letter-spacing: 0.08em;
+      border-top: 1px solid var(--rule);
+      position: relative; z-index: 2;
+    }
+
+    /* ────────────────────────────────────
+       RESPONSIVE
+    ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      .exp-item, .edu-item { grid-template-columns: 1fr; gap: 6px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      #nav, #hero, #wave,
+      .panel-body, .panel-body-alt, footer {
+        padding-left: 24px; padding-right: 24px;
+      }
+      .nav-right { display: none; }
+      .nav-links a { padding: 8px 12px; }
+      h1.hero-name { font-size: clamp(42px, 12vw, 68px); }
+      .hero-summary p { font-size: 14px; }
+      .contact-heading { font-size: clamp(34px, 10vw, 56px); }
+      footer { flex-direction: column; gap: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-name .line1, .hero-name .line2,
+      .hero-summary { animation: none; opacity: 1; transform: none; filter: none; }
+      .hero-name .line2 { color: var(--accent); }
+      #blob, .rec-dot { animation: none; }
+      .wave-bar { transition: none; }
+      .panel.active,
+      .panel.active .exp-item, .panel.active .proj-item,
+      .panel.active .skill-group, .panel.active .edu-item,
+      .panel.active .contact-row { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="grain"></div>
+<div id="blob"></div>
+
+<!-- ────────────────────────────────────
+     NAV
+──────────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-left">
+    <span class="rec-dot"></span>
+    <span>REC — <span id="progress-pct">000</span>%</span>
+  </div>
+  <div class="nav-links">
+    <a href="#experience" data-panel="experience" data-orig="EXPERIENCE">EXPERIENCE</a>
+    <a href="#projects"   data-panel="projects"   data-orig="PROJECTS">PROJECTS</a>
+    <a href="#skills"     data-panel="skills"     data-orig="SKILLS">SKILLS</a>
+    <a href="#contact"    data-panel="contact"    data-orig="CONTACT">CONTACT</a>
+  </div>
+  <div class="nav-right">MELBOURNE, AU — S 37.81 E 144.96</div>
+</nav>
+
+<!-- ────────────────────────────────────
+     HERO — always visible
+──────────────────────────────────── -->
+<section id="hero">
+  <h1 class="hero-name">
+    <span class="line1">Koushik Chowdary</span>
+    <span class="line2">Inampudi</span>
+  </h1>
+  <div class="hero-summary">
+    <p>Business Analyst with 4+ years of experience delivering regulatory compliance, digital transformation and process redesign initiatives across Agile and Waterfall environments, with a consistent record of zero critical-defect go-lives.</p>
+    <p>Skilled in translating ambiguous business problems into clear, actionable requirements, facilitating stakeholder alignment across business and technology teams, and managing end-to-end delivery from discovery through to implementation. Experience includes vendor negotiation, process mapping, and bridging communication gaps between technical and non-technical stakeholders.</p>
+    <p>Committed to delivering outcomes that are practical, well-documented and built on a thorough understanding of business needs.</p>
+  </div>
+</section>
+
+<!-- ── WAVE DIVIDER — always visible ── -->
+<div id="wave"></div>
+
+<!-- ────────────────────────────────────
+     PANELS — one shown at a time
+──────────────────────────────────── -->
+<div id="panels">
+
+  <!-- EXPERIENCE -->
+  <section id="panel-experience" class="panel">
+    <div class="panel-body">
+      <h2 class="section-title">Work Experience</h2>
+
+      <div class="exp-item" style="--i:0">
+        <div>
+          <div class="exp-period">Apr 2022 – Present</div>
+          <div class="exp-company">Energy Locals</div>
+          <div class="exp-location">Cremorne, VIC</div>
+        </div>
+        <div>
+          <div class="exp-role">Business Analyst</div>
+          <ul class="bullets">
+            <li>Led end-to-end delivery of the Gas Product Launch as Product Owner &amp; BA, framing the customer signup problem, mobilising engineering, distributors and vendor partners, and shipping a new revenue line with zero critical post-launch defects.</li>
+            <li>Reviewed regulatory exposure for the Better Bills Guidelines program against the National Energy Retail Rules, designed AER-compliant bill templates, and drove UAT and production verification to deliver compliant go-live ahead of the regulator's deadline.</li>
+            <li>Architected an in-house process for the Energy Bill Relief Fund spanning AER, Commonwealth and multi-state obligations, partnering with IT to replace vendor-led delivery and reduce recurring operating expenditure while maintaining audit-ready controls.</li>
+            <li>Translated complex business and regulatory requirements into structured user stories and acceptance criteria across multiple concurrent initiatives, accelerating handover to engineering and reducing rework.</li>
+            <li>Summarized customer, billing and operational data into reports and visualisations that informed prioritisation and team decisions on cost, compliance and roadmap trade-offs.</li>
+            <li>Owned UAT, regression and production verification testing across concurrent programs, coordinating business users and vendor testers to consistently achieve defect-free go-lives.</li>
+            <li>Acted as primary liaison between business and technology, packaging complex problems into clear narratives for executives and aligning stakeholders across the delivery lifecycle.</li>
+            <li>Strengthened the BA practice by leading peer reviews, building reusable artefacts and facilitating cross-functional knowledge-transfer sessions across the business.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item" style="--i:1">
+        <div>
+          <div class="exp-period">Aug 2021 – Dec 2021</div>
+          <div class="exp-company">Startup Gippsland</div>
+          <div class="exp-location">Warragul, VIC</div>
+        </div>
+        <div>
+          <div class="exp-role">Business Analyst Intern</div>
+          <ul class="bullets">
+            <li>Identified inefficiencies across early-stage startups in the Gippsland region through structured discovery and process mapping, delivering improvement recommendations adopted by founders.</li>
+            <li>Built customer personas and journey maps and shaped data-driven acquisition strategies, optimising customer acquisition cost and improving ROI for portfolio startups.</li>
+            <li>Partnered with founders and program mentors to translate strategic goals into prioritised roadmaps, accelerating progress from idea validation to go-to-market.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item" style="--i:2">
+        <div>
+          <div class="exp-period">Feb 2021 – Jul 2021</div>
+          <div class="exp-company">Swinburne University</div>
+          <div class="exp-location">Hawthorn, VIC</div>
+        </div>
+        <div>
+          <div class="exp-role">Business Analyst</div>
+          <ul class="bullets">
+            <li>Collaborated with internal business clients to elicit, analyse and document functional requirements, producing specifications used by IT teams to deliver workflow improvements.</li>
+            <li>Advised internal and external stakeholders on tooling and process enhancements, streamlining recurring administrative workflows and reducing manual effort.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Education &amp; Certifications</h3>
+
+      <div class="edu-item" style="--i:3">
+        <div class="edu-type">Education</div>
+        <div>
+          <div class="edu-degree">Master of Information Technology — Data Analytics</div>
+          <div class="edu-inst">Swinburne University of Technology &nbsp;·&nbsp; Hawthorn, VIC</div>
+          <div class="edu-date">Graduated August 2021</div>
+        </div>
+      </div>
+
+      <div class="edu-item" style="--i:4">
+        <div class="edu-type">Certification</div>
+        <div>
+          <div class="edu-degree">Certified SAFe® 6 Product Owner / Product Manager</div>
+          <div class="edu-inst">Scaled Agile, Inc.</div>
+          <div class="edu-date">February 2023</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="panel-projects" class="panel">
+    <div class="panel-body-alt">
+      <h2 class="section-title">Key Projects</h2>
+
+      <div class="proj-item" style="--i:0">
+        <div class="proj-header">
+          <span class="proj-name">Gas Product Launch</span>
+          <span class="proj-period">Mar 2024 – Aug 2024</span>
+        </div>
+        <div class="proj-meta">Product Owner &amp; Business Analyst &nbsp;·&nbsp; Energy Locals</div>
+        <ul class="bullets">
+          <li>Owned end-to-end design and rollout of a new gas product, mapping signup journeys for new and existing customer cohorts and orchestrating engineering, distributors and vendor integration.</li>
+          <li>Continuously prioritised the product backlog against business value and evolving needs, keeping scope aligned to strategic priorities at each delivery checkpoint.</li>
+          <li>Designed and executed UAT and Production Verification Testing, achieving go-live with zero critical post-launch defects.</li>
+        </ul>
+      </div>
+
+      <div class="proj-item" style="--i:1">
+        <div class="proj-header">
+          <span class="proj-name">Better Bills Guidelines</span>
+          <span class="proj-period">Jul 2023 – Dec 2023</span>
+        </div>
+        <div class="proj-meta">Business Analyst &nbsp;·&nbsp; Energy Locals</div>
+        <ul class="bullets">
+          <li>Conducted impact analysis against the National Energy Retail Rules, structuring all in-scope obligations before design to de-risk delivery.</li>
+          <li>Aligned cross-functional teams and vendors on compliance interpretation and reduced delivery cost by championing in-house implementation over external build.</li>
+          <li>Designed AER-compliant bill and invoice templates and orchestrated UAT and production validation through to compliant go-live.</li>
+        </ul>
+      </div>
+
+      <div class="proj-item" style="--i:2">
+        <div class="proj-header">
+          <span class="proj-name">Energy Bill Relief Fund</span>
+          <span class="proj-period">Jun 2023 – Dec 2023</span>
+        </div>
+        <div class="proj-meta">Business Analyst &nbsp;·&nbsp; Energy Locals</div>
+        <ul class="bullets">
+          <li>Led requirements analysis and process design for a multi-jurisdictional government rebate program, ensuring full AER, Commonwealth and state regulatory compliance.</li>
+          <li>Partnered with IT to deliver a cost-efficient in-house rebate process, reducing recurring vendor expenditure while maintaining audit-ready controls.</li>
+          <li>Managed UAT, production validation and weekly sprint delivery, keeping rebate disbursements on schedule for eligible customers.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="panel-skills" class="panel">
+    <div class="panel-body">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+
+        <div class="skill-group" style="--i:0">
+          <div class="skill-group-label">Problem Solving &amp; Analysis</div>
+          <p>Structured problem solving, root cause analysis, process mapping, gap analysis, current/future state design, data analysis &amp; visualisation, Excel modelling</p>
+        </div>
+
+        <div class="skill-group" style="--i:1">
+          <div class="skill-group-label">Strategy &amp; Delivery</div>
+          <p>End-to-end workstream ownership, Agile (Scrum, SAFe), Waterfall, backlog &amp; roadmap management, UAT &amp; Production Verification Testing, change management, release readiness</p>
+        </div>
+
+        <div class="skill-group" style="--i:2">
+          <div class="skill-group-label">Client &amp; Stakeholder</div>
+          <p>Executive stakeholder engagement, vendor management, cross-functional facilitation, requirements elicitation, workshop design, executive storytelling</p>
+        </div>
+
+        <div class="skill-group" style="--i:3">
+          <div class="skill-group-label">Tools</div>
+          <p>Microsoft Suite (Excel, PowerPoint, Word, Visio), Jira, Confluence, Asana, Miro, Figma, BPMN tools, SQL, ChatGPT, Claude</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="panel-contact" class="panel">
+    <div class="panel-body">
+      <h2 class="contact-heading">
+        <span>Get in </span><span class="ch2">touch.</span>
+      </h2>
+      <div class="contact-grid">
+        <a class="contact-row" href="mailto:koushik.inampudi@gmail.com" style="--i:0">
+          <span class="c-label">EMAIL —</span>
+          <span class="c-val">koushik.inampudi@gmail.com</span>
+        </a>
+        <a class="contact-row" href="https://linkedin.com/in/koushik-inampudi" target="_blank" rel="noopener" style="--i:1">
+          <span class="c-label">LINKEDIN —</span>
+          <span class="c-val">/in/koushik-inampudi</span>
+        </a>
+        <a class="contact-row" href="Koushik_Inampudi.pdf" download style="--i:2">
+          <span class="c-label">CV DOWNLOAD —</span>
+          <span class="c-val">Koushik_Inampudi.pdf</span>
+        </a>
+        <a class="contact-row" href="#" style="--i:3">
+          <span class="c-label">LOCATION —</span>
+          <span class="c-val">Clayton, VIC, Australia</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- #panels -->
+
+<footer>
+  <span>© 2026 Koushik Chowdary Inampudi</span>
+  <span>Business Analyst &nbsp;·&nbsp; Melbourne, VIC</span>
+</footer>
+
+<script>
+  // ── GRAIN ──────────────────────────────────────────────────────
+  (function () {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.4 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>';
+    document.getElementById('grain').style.backgroundImage =
+      'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
+  })();
+
+  // ── SCROLL PROGRESS + WAVE ─────────────────────────────────────
+  const progressEl = document.getElementById('progress-pct');
+  const waveEl     = document.getElementById('wave');
+  const BAR_COUNT  = 80;
+  let   scrollProg = 0;
+  const bars = Array.from({ length: BAR_COUNT }, () => {
+    const b = document.createElement('div');
+    b.className = 'wave-bar';
+    waveEl.appendChild(b);
+    return b;
+  });
+
+  function updateWave() {
+    for (let i = 0; i < BAR_COUNT; i++) {
+      const h   = 5 + Math.abs(Math.sin((i / BAR_COUNT) * Math.PI * 6 + scrollProg * Math.PI * 2)) * 28;
+      const lit = Math.abs(i / BAR_COUNT - scrollProg) < 0.06;
+      bars[i].style.height = h + 'px';
+      bars[i].classList.toggle('lit', lit);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProg = max > 0 ? window.scrollY / max : 0;
+    progressEl.textContent = String(Math.round(scrollProg * 100)).padStart(3, '0');
+    updateWave();
+  }, { passive: true });
+
+  updateWave();
+
+  // ── LETTER SCRAMBLE ────────────────────────────────────────────
+  const SCRAMBLE_CHARS = '!<>-_\\/[]{}—=+*^?#';
+  document.querySelectorAll('.nav-links a[data-orig]').forEach(link => {
+    const orig = link.dataset.orig;
+    let timer = null, frame = 0;
+    function tick() {
+      let s = '';
+      for (let i = 0; i < orig.length; i++) {
+        s += i < frame / 2
+          ? orig[i]
+          : orig[i] === ' ' ? ' '
+          : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+      }
+      link.textContent = s;
+      frame++;
+      if (frame < orig.length * 2 + 4) timer = setTimeout(tick, 1000 / 32);
+    }
+    link.addEventListener('mouseenter', () => { clearTimeout(timer); frame = 0; tick(); });
+    link.addEventListener('mouseleave', () => { clearTimeout(timer); link.textContent = orig; });
+  });
+
+  // ── MOUSE TRAIL ────────────────────────────────────────────────
+  const dots = Array.from({ length: 10 }, () => {
+    const d = document.createElement('div');
+    Object.assign(d.style, {
+      position: 'fixed', width: '8px', height: '8px', borderRadius: '50%',
+      background: 'oklch(0.5 0.18 255)', pointerEvents: 'none',
+      zIndex: '30', opacity: '0', transform: 'translate(-50%,-50%)',
+      transition: 'opacity 0.8s ease',
+    });
+    document.body.appendChild(d);
+    return d;
+  });
+  const trailPos = [];
+  document.addEventListener('mousemove', e => {
+    trailPos.push({ x: e.clientX, y: e.clientY });
+    if (trailPos.length > 10) trailPos.shift();
+    trailPos.forEach((p, i) => {
+      dots[i].style.left    = p.x + 'px';
+      dots[i].style.top     = p.y + 'px';
+      dots[i].style.opacity = String((i + 1) / trailPos.length * 0.55);
+    });
+    for (let i = trailPos.length; i < 10; i++) dots[i].style.opacity = '0';
+  });
+  document.addEventListener('mouseleave', () => dots.forEach(d => d.style.opacity = '0'));
+
+  // ── PANEL NAVIGATION ───────────────────────────────────────────
+  const navLinks   = document.querySelectorAll('.nav-links a[data-panel]');
+  const panelsEl   = document.getElementById('panels');
+  let   activeId   = null;
+
+  function activatePanel(id, addToHistory) {
+    if (activeId === id) return; // no-op if already shown
+
+    // Lock container height so footer doesn't snap while panels switch
+    const prevH = panelsEl.offsetHeight;
+    panelsEl.style.minHeight = prevH + 'px';
+
+    // Remove active — CSS instantly hides via display:none
+    document.querySelectorAll('.panel.active').forEach(p => p.classList.remove('active'));
+
+    // Update nav underlines
+    navLinks.forEach(a => a.classList.toggle('active', a.dataset.panel === id));
+
+    activeId = id || null;
+
+    if (id) {
+      const panel = document.getElementById('panel-' + id);
+      if (panel) {
+        // Force a fresh animation run by briefly removing then re-adding
+        panel.classList.remove('active');
+        // rAF ensures the browser has processed the removal before re-adding
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            panel.classList.add('active');
+            // Release min-height lock after animation settles
+            setTimeout(() => { panelsEl.style.minHeight = ''; }, 600);
+          });
+        });
+      }
+    } else {
+      setTimeout(() => { panelsEl.style.minHeight = ''; }, 600);
+    }
+
+    // Scroll panels into view only if the wave is above the viewport
+    // (user is at the top and content is below the fold)
+    const waveBottom = document.getElementById('wave').getBoundingClientRect().bottom;
+    const navH = document.getElementById('nav').offsetHeight;
+    if (waveBottom < navH + 4) {
+      // user already scrolled past wave — don't move them
+    } else if (waveBottom > window.innerHeight * 0.85) {
+      // wave is far below — scroll it into view smoothly
+      document.getElementById('wave').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    if (addToHistory) {
+      history.pushState({ panel: id }, '', id ? '#' + id : location.pathname);
+    }
+  }
+
+  // Wire up nav clicks
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      activatePanel(link.dataset.panel, true);
+    });
+  });
+
+  // Browser back/forward
+  window.addEventListener('popstate', e => {
+    activatePanel(e.state && e.state.panel || location.hash.slice(1) || null, false);
+  });
+
+  // Restore from URL hash on initial load
+  const initHash = location.hash.slice(1);
+  if (initHash && document.getElementById('panel-' + initHash)) {
+    activatePanel(initHash, false);
+  } else {
+    // Default: show Experience
+    activatePanel('experience', false);
+  }
+</script>
+</body>
+</html>
