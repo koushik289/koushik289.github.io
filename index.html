@@ -8,6 +8,7 @@
   <meta property="og:title" content="Koushik Chowdary Inampudi — Business Analyst" />
   <meta property="og:description" content="Business Analyst with 4+ years of experience delivering regulatory compliance, digital transformation and process redesign initiatives across Agile and Waterfall environments." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://koushikinampudi.vercel.app" />
   <meta property="og:locale" content="en_AU" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -412,7 +413,7 @@
 <!-- ────────────────────────────────────
      NAV
 ──────────────────────────────────── -->
-<nav id="nav">
+<nav id="nav" aria-label="Main navigation">
   <div class="nav-left">
     <span class="rec-dot"></span>
     <span>REC — <span id="progress-pct">000</span>%</span>
@@ -625,10 +626,10 @@
           <span class="c-label">CV DOWNLOAD —</span>
           <span class="c-val">Koushik_Inampudi.pdf</span>
         </a>
-        <a class="contact-row" href="#" style="--i:3">
+        <div class="contact-row" style="--i:3; cursor:default;">
           <span class="c-label">LOCATION —</span>
           <span class="c-val">Clayton, VIC, Australia</span>
-        </a>
+        </div>
       </div>
     </div>
   </section>
@@ -739,8 +740,13 @@
     // Remove active — CSS instantly hides via display:none
     document.querySelectorAll('.panel.active').forEach(p => p.classList.remove('active'));
 
-    // Update nav underlines
-    navLinks.forEach(a => a.classList.toggle('active', a.dataset.panel === id));
+    // Update nav underlines + aria-current
+    navLinks.forEach(a => {
+      const isActive = a.dataset.panel === id;
+      a.classList.toggle('active', isActive);
+      if (isActive) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
 
     activeId = id || null;
 
